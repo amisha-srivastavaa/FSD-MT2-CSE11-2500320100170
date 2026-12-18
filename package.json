@@ -1,0 +1,30 @@
+{
+  "name": "fsd-mt2",
+  "version": "1.0.0",
+  "description": "FSD SEM 3 MT2 2500320100170\r CSE 11",
+  "main": "index.js",
+ "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amisha-srivastavaa/FSD-MT2-CSE11-2500320100170.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/amisha-srivastavaa/FSD-MT2-CSE11-2500320100170/issues"
+  },
+  "homepage": "https://github.com/amisha-srivastavaa/FSD-MT2-CSE11-2500320100170#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
