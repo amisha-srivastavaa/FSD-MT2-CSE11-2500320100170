@@ -1,29 +1,30 @@
-const express = require("express");
+
 const mongoose = require("mongoose");
 require("dotenv").config();
 
-const app = express();
-const roomRoutes = require("./routes/roomroutes");
+const app = require("./app");
 
-// Middleware
-app.use(express.json());
-
-// MongoDB connection
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log("MongoDB Connected"))
-    .catch(err => console.log("MongoDB connection error:", err));
-
-// Routes
-app.use("/api/rooms", roomRoutes);
-
-// Default route
-app.get("/", (req, res) => {
-    res.send("Hotel Room Booking Management System API");
-});
-
-// Start server
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+const startServer = async () => {
+    try {
+        if (!process.env.MONGO_URI) {
+            throw new Error("MongoDB URI is missing");
+        }
+
+        await mongoose.connect(process.env.MONGO_URI);
+
+        console.log("MongoDB Connected Successfully!");
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+            console.log("Hotel Management API is ready!");
+        });
+
+    } catch (error) {
+        console.error("Server Error:", error.message);
+        process.exit(1);
+    }
+};
+
+startServer();
